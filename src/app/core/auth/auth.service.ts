@@ -38,10 +38,6 @@ export class AuthService {
         sessionStorage.setItem('accessToken', token);
     }
 
-    get accessToken(): string {
-        return sessionStorage.getItem('accessToken') ?? '';
-    }
-
     // set accessToken(token: string) {
     //     if (token) {
     //         localStorage.setItem(this.ACCESS_TOKEN_KEY, token);
@@ -95,8 +91,6 @@ export class AuthService {
     resetPassword(password: string): Observable<any> {
         return this._httpClient.post('api/auth/reset-password', password);
     }
-
-
 
     signIn(credentials: { username: string; password: string }): Observable<any> {
         return this._httpClient.post(`${this.baseUrl}/login`, credentials);
